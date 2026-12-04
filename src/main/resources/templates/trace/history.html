@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Analysis History</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <div class="container page-container">
+
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Analysis History</h1>
+                <p class="page-subtitle">All your previous trace and log analysis sessions</p>
+            </div>
+            <a th:href="@{/trace/new}" class="btn btn-primary">+ New Analysis</a>
+        </div>
+
+        <!-- Empty state -->
+        <div th:if="${#lists.isEmpty(sessions)}" class="empty-state">
+            <div class="empty-icon">📋</div>
+            <h3>No sessions yet</h3>
+            <p>Start your first trace analysis to see it here.</p>
+            <a th:href="@{/trace/new}" class="btn btn-primary">⚡ Analyze a Trace</a>
+        </div>
+
+        <!-- Sessions table -->
+        <div th:unless="${#lists.isEmpty(sessions)}" class="card">
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <input type="text" id="searchInput" class="form-control search-input"
+                       placeholder="🔍 Search sessions…"/>
+                <select id="typeFilter" class="form-control form-select filter-select">
+                    <option value="">All Types</option>
+                    <option value="LOG_ANALYSIS">Log Analysis</option>
+                    <option value="CODE_TRACE">Code Trace</option>
+                    <option value="PERFORMANCE">Performance</option>
+                    <option value="SECURITY">Security</option>
+                </select>
+                <select id="statusFilter" class="form-control form-select filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="COMPLETED">Completed</option>
+                    <option value="ANALYZING">Analyzing</option>
+                    <option value="ERROR">Error</option>
+                </select>
+            </div>
+
+            <div class="sessions-table-wrapper">
+                <table class="sessions-table" id="sessionsTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="s : ${sessions}" class="session-row"
+                            th:data-type="${s.sessionType}"
+                            th:data-status="${s.status}"
+                            th:data-title="${s.title}">
+                            <td>
+                                <a th:href="@{'/trace/' + ${s.id}}" class="session-link"
+                                   th:text="${s.title}">Title</a>
+                            </td>
+                            <td>
+                                <span class="badge" th:classappend="${'badge-' + s.sessionType.toLowerCase()}"
+                                      th:text="${s.sessionType}">TYPE</span>
+                            </td>
+                            <td>
+                                <span class="status-pill" th:classappend="${'status-' + s.status.toLowerCase()}"
+                                      th:text="${s.status}">STATUS</span>
+                            </td>
+                            <td th:text="${#temporals.format(s.createdAt, 'dd MMM yyyy, HH:mm')}">Date</td>
+                            <td th:text="${#temporals.format(s.updatedAt, 'dd MMM yyyy, HH:mm')}">Date</td>
+                            <td class="table-actions">
+                                <a th:href="@{'/trace/' + ${s.id}}" class="btn btn-sm btn-ghost">View</a>
+                                <form th:action="@{'/trace/' + ${s.id} + '/delete'}" method="post"
+                                      onsubmit="return confirm('Delete this session?');" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger-outline">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <span th:text="${'Total: ' + #lists.size(sessions) + ' session(s)'}" class="table-count"></span>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<th:block layout:fragment="scripts">
+<script th:src="@{/js/history.js}"></script>
+</th:block>
+</body>
+</html>

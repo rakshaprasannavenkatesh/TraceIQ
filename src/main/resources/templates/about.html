@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>About TraceIQ</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <div class="container page-container">
+
+        <div class="page-header">
+            <h1 class="page-title">About TraceIQ</h1>
+            <p class="page-subtitle">The story behind the platform</p>
+        </div>
+
+        <div class="about-layout">
+            <div class="about-main">
+                <div class="card about-card">
+                    <h2>What is TraceIQ?</h2>
+                    <p>
+                        <strong>TraceIQ</strong> is an AI-powered trace and log intelligence platform that helps
+                        developers, DevOps engineers, and security teams debug problems faster.
+                        It leverages <strong>Google Gemini AI</strong> to automatically analyse stack traces,
+                        application logs, performance profiles, and security audit trails.
+                    </p>
+                    <p>
+                        Instead of spending hours manually parsing through thousands of log lines,
+                        TraceIQ pinpoints the root cause, identifies patterns, and suggests concrete
+                        fixes — in seconds.
+                    </p>
+
+                    <h2>How It Works</h2>
+                    <ol class="how-it-works">
+                        <li>
+                            <span class="step-number">1</span>
+                            <div>
+                                <strong>Paste your trace data</strong>
+                                <p>Stack traces, log files, error messages, GC logs — any diagnostic output.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">2</span>
+                            <div>
+                                <strong>Choose the analysis type</strong>
+                                <p>Log Analysis, Code Trace, Performance, or Security — each uses a specialised AI prompt.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">3</span>
+                            <div>
+                                <strong>Get AI-powered insights</strong>
+                                <p>Gemini AI returns a structured report with root cause, affected components, and recommended fixes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">4</span>
+                            <div>
+                                <strong>Ask follow-up questions</strong>
+                                <p>Use the built-in chat to dig deeper into the analysis without re-pasting your trace.</p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <h2>Technology Stack</h2>
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <span class="tech-icon">☕</span>
+                            <strong>Java 17</strong>
+                            <span>Spring Boot 3</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-icon">🌿</span>
+                            <strong>Thymeleaf</strong>
+                            <span>Server-side templates</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-icon">🤖</span>
+                            <strong>Google Gemini AI</strong>
+                            <span>gemini-3.8-flash-lite-tts</span>
+                        </div>
+                        <div class="tech-item">
+                            <span class="tech-icon">🎨</span>
+                            <strong>Vanilla CSS</strong>
+                            <span>Custom design system</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="about-sidebar">
+                <div class="card sidebar-card">
+                    <h3>✨ Key Features</h3>
+                    <ul class="feature-list">
+                        <li>✅ 4 specialised AI analysis modes</li>
+                        <li>✅ Follow-up chat on any trace</li>
+                        <li>✅ Session history &amp; management</li>
+                        <li>✅ Export results</li>
+                        <li>✅ Powered by Google Gemini</li>
+                        <li>✅ Zero data stored externally</li>
+                    </ul>
+                </div>
+
+                <div class="card sidebar-card">
+                    <h3>🚀 Get Started</h3>
+                    <p>Ready to debug smarter?</p>
+                    <a th:href="@{/trace/new}" class="btn btn-primary btn-block">
+                        ⚡ Analyze a Trace
+                    </a>
+                </div>
+            </aside>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

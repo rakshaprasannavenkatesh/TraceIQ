@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title th:text="${session.title}">Analysis Result</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <div class="container page-container">
+
+        <!-- ── Page Header ──────────────────────────────────────────────── -->
+        <div class="page-header result-header">
+            <div>
+                <div class="breadcrumb">
+                    <a th:href="@{/}">Dashboard</a> /
+                    <a th:href="@{/trace/history}">History</a> /
+                    <span th:text="${session.title}">Session</span>
+                </div>
+                <h1 class="page-title" th:text="${session.title}">Analysis Result</h1>
+                <div class="result-meta">
+                    <span class="badge" th:classappend="${'badge-' + session.sessionType.toLowerCase()}"
+                          th:text="${session.sessionType}">TYPE</span>
+                    <span class="status-pill" th:classappend="${'status-' + session.status.toLowerCase()}"
+                          th:text="${session.status}">STATUS</span>
+                    <span class="meta-date">
+                        🕐 <span th:text="${#temporals.format(session.createdAt, 'dd MMM yyyy, HH:mm')}">Date</span>
+                    </span>
+                </div>
+            </div>
+            <div class="result-actions">
+                <a th:href="@{/trace/new}" class="btn btn-primary">+ New Analysis</a>
+                <form th:action="@{'/trace/' + ${session.id} + '/delete'}" method="post"
+                      onsubmit="return confirm('Delete this session?');">
+                    <button type="submit" class="btn btn-danger-outline">🗑 Delete</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="result-layout">
+
+            <!-- ── AI Analysis Result ────────────────────────────────────── -->
+            <div class="result-main">
+                <div class="card result-card">
+                    <div class="result-card-header">
+                        <span class="ai-badge">🤖 Gemini AI Analysis</span>
+                        <button class="btn btn-sm btn-ghost" id="copyResult" title="Copy to clipboard">
+                            📋 Copy
+                        </button>
+                    </div>
+                    <div class="result-content" id="analysisResult"
+                         th:utext="${#strings.replace(#strings.escapeXml(session.analysisResult), '&#10;', '&lt;br/&gt;')}">
+                        Analysis content
+                    </div>
+                </div>
+
+                <!-- ── Follow-up Chat ─────────────────────────────────────── -->
+                <div class="card chat-card">
+                    <h3 class="chat-title">💬 Ask a Follow-up Question</h3>
+                    <div class="chat-messages" id="chatMessages"></div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chatInput" class="form-control"
+                               placeholder="Ask anything about this trace…"/>
+                        <button class="btn btn-primary" id="chatSend">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Sidebar ───────────────────────────────────────────────── -->
+            <aside class="result-sidebar">
+                <div class="card sidebar-card">
+                    <h3 class="sidebar-title">📄 Original Trace</h3>
+                    <pre class="trace-preview" th:text="${#strings.abbreviate(session.traceInput, 800)}">Trace data</pre>
+                    <button class="btn btn-sm btn-ghost btn-block" id="toggleTrace">Show Full Trace</button>
+                </div>
+
+                <div class="card sidebar-card">
+                    <h3 class="sidebar-title">🔗 Quick Actions</h3>
+                    <ul class="quick-actions">
+                        <li><a th:href="@{/trace/new}" class="action-link">⚡ New Analysis</a></li>
+                        <li><a th:href="@{/trace/history}" class="action-link">📋 All Sessions</a></li>
+                        <li><button class="action-link btn-link" id="exportBtn">💾 Export Result</button></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Full trace modal -->
+    <div class="modal-overlay" id="traceModal" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Full Trace Data</h3>
+                <button class="modal-close" id="closeModal">×</button>
+            </div>
+            <pre class="modal-trace" th:text="${session.traceInput}">Trace data</pre>
+        </div>
+    </div>
+</main>
+
+<th:block layout:fragment="scripts">
+<script th:inline="javascript">
+    const sessionId = [[${session.id}]];
+    const originalTrace = [[${session.traceInput}]];
+</script>
+<script th:src="@{/js/trace-view.js}"></script>
+</th:block>
+</body>
+</html>

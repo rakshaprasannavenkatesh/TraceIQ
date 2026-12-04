@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title layout:title-pattern="$CONTENT_TITLE - TraceIQ">TraceIQ</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}"/>
+    <!-- Main CSS -->
+    <link rel="stylesheet" th:href="@{/css/main.css}"/>
+    <link rel="stylesheet" th:href="@{/css/components.css}"/>
+    <th:block layout:fragment="head-extra"></th:block>
+</head>
+<body>
+
+<!-- ══ Navigation ══════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <a th:href="@{/}" class="navbar-brand">
+            <span class="brand-icon">⚡</span>
+            <span class="brand-text">Trace<span class="brand-accent">IQ</span></span>
+        </a>
+        <ul class="navbar-nav">
+            <li><a th:href="@{/}" class="nav-link">Dashboard</a></li>
+            <li><a th:href="@{/trace/new}" class="nav-link">New Analysis</a></li>
+            <li><a th:href="@{/trace/history}" class="nav-link">History</a></li>
+            <li><a th:href="@{/about}" class="nav-link">About</a></li>
+        </ul>
+        <a th:href="@{/trace/new}" class="btn btn-primary navbar-cta">
+            + Analyze Trace
+        </a>
+        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ══ Flash messages ══════════════════════════════════════════════════════ -->
+<div th:if="${message}" class="flash flash-success" id="flashMessage">
+    <span th:text="${message}"></span>
+    <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+</div>
+<div th:if="${error}" class="flash flash-error" id="flashError">
+    <span th:text="${error}"></span>
+    <button class="flash-close" onclick="this.parentElement.remove()">×</button>
+</div>
+
+<!-- ══ Main content ════════════════════════════════════════════════════════ -->
+<main class="main-content" layout:fragment="content">
+    <!-- Page content injected here -->
+</main>
+
+<!-- ══ Footer ══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <span class="brand-icon">⚡</span>
+            <strong>TraceIQ</strong>
+        </div>
+        <p class="footer-tagline">AI-Powered Trace &amp; Log Intelligence</p>
+        <p class="footer-copy">Powered by Google Gemini AI · &copy; 2026 TraceIQ</p>
+    </div>
+</footer>
+
+<!-- ══ Scripts ══════════════════════════════════════════════════════════════ -->
+<script th:src="@{/js/main.js}"></script>
+<th:block layout:fragment="scripts"></th:block>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>New Analysis</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+    <div class="container page-container">
+
+        <div class="page-header">
+            <h1 class="page-title">New Trace Analysis</h1>
+            <p class="page-subtitle">Paste your trace, log, or error output below and let AI do the heavy lifting.</p>
+        </div>
+
+        <div class="form-layout">
+            <!-- ── Analysis Form ──────────────────────────────────────────── -->
+            <form th:action="@{/trace/analyze}" method="post" id="analyzeForm" class="analysis-form card">
+                <div class="form-group">
+                    <label for="title" class="form-label">Session Title</label>
+                    <input type="text" id="title" name="title" class="form-control"
+                           placeholder="e.g. Production NullPointerException - 2026-12-04"
+                           maxlength="120"/>
+                </div>
+
+                <div class="form-group">
+                    <label for="sessionType" class="form-label">Analysis Type</label>
+                    <select id="sessionType" name="sessionType" class="form-control form-select">
+                        <option value="LOG_ANALYSIS">📋 Log Analysis</option>
+                        <option value="CODE_TRACE">🔍 Code Trace</option>
+                        <option value="PERFORMANCE">⚡ Performance Analysis</option>
+                        <option value="SECURITY">🔒 Security Analysis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="traceData" class="form-label">
+                        Trace / Log Data <span class="form-required">*</span>
+                    </label>
+                    <textarea id="traceData" name="traceData" class="form-control form-textarea"
+                              rows="16"
+                              placeholder="Paste your stack trace, log output, error messages, or any diagnostic data here..."
+                              required></textarea>
+                    <div class="form-hint">
+                        Supports any format: Java/Python/JS stack traces, server logs, JVM dumps, SQL queries, etc.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalContext" class="form-label">
+                        Additional Context <span class="form-optional">(optional)</span>
+                    </label>
+                    <textarea id="additionalContext" name="additionalContext"
+                              class="form-control form-textarea"
+                              rows="4"
+                              placeholder="Any additional details: app version, environment, recent changes, what you expected vs what happened..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">Analyze with Gemini AI</span>
+                        <span class="btn-loading" style="display:none;">Analysing…</span>
+                    </button>
+                    <a th:href="@{/}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+
+            <!-- ── Sidebar Tips ──────────────────────────────────────────── -->
+            <aside class="form-sidebar">
+                <div class="tips-card card">
+                    <h3 class="tips-title">💡 Tips for Better Analysis</h3>
+                    <ul class="tips-list">
+                        <li>Include the <strong>full stack trace</strong>, not just the top line</li>
+                        <li>Add <strong>timestamps</strong> from your logs when possible</li>
+                        <li>Include logs <strong>before and after</strong> the error</li>
+                        <li>Mention the <strong>framework &amp; version</strong> in context</li>
+                        <li>For performance issues, include <strong>metrics or query times</strong></li>
+                    </ul>
+                </div>
+
+                <div class="type-guide card">
+                    <h3 class="tips-title">📌 Analysis Types</h3>
+                    <div class="type-item">
+                        <span class="type-badge log">Log Analysis</span>
+                        <p>Server/app logs, error logs, access logs</p>
+                    </div>
+                    <div class="type-item">
+                        <span class="type-badge code">Code Trace</span>
+                        <p>Stack traces, execution dumps, exceptions</p>
+                    </div>
+                    <div class="type-item">
+                        <span class="type-badge perf">Performance</span>
+                        <p>Slow query logs, GC logs, CPU/memory profiles</p>
+                    </div>
+                    <div class="type-item">
+                        <span class="type-badge sec">Security</span>
+                        <p>Auth logs, audit trails, intrusion attempts</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+        <div class="loading-card">
+            <div class="spinner"></div>
+            <h3>Analysing with Gemini AI…</h3>
+            <p>Processing your trace data. This may take a few seconds.</p>
+        </div>
+    </div>
+</main>
+
+<th:block layout:fragment="scripts">
+<script th:src="@{/js/trace-form.js}"></script>
+</th:block>
+</body>
+</html>

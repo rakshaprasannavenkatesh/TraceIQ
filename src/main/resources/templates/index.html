@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+
+<head>
+    <title>Dashboard</title>
+</head>
+
+<body>
+<main layout:fragment="content">
+
+    <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-badge">AI-Powered Analysis</div>
+            <h1 class="hero-title">
+                Intelligent Trace &amp;<br/>
+                <span class="text-gradient">Log Intelligence</span>
+            </h1>
+            <p class="hero-subtitle">
+                Upload any stack trace, application log, or code execution dump.
+                TraceIQ uses Google Gemini AI to pinpoint root causes, detect anomalies,
+                and suggest actionable fixes — instantly.
+            </p>
+            <div class="hero-actions">
+                <a th:href="@{/trace/new}" class="btn btn-primary btn-lg">
+                    ⚡ Analyze a Trace
+                </a>
+                <a th:href="@{/about}" class="btn btn-outline btn-lg">
+                    Learn More
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+            <div class="code-window">
+                <div class="code-window-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="code-window-title">analysis.log</span>
+                </div>
+                <pre class="code-window-body"><span class="log-error">ERROR</span> NullPointerException at UserService:42
+  at com.app.UserService.getUser(<span class="log-highlight">UserService.java:42</span>)
+  at com.app.AuthController.login(<span class="log-warn">AuthController.java:88</span>)
+
+<span class="log-ai">🤖 TraceIQ Analysis:</span>
+<span class="log-info">→ Root cause: null check missing before</span>
+<span class="log-info">  calling getUser() on line 42</span>
+<span class="log-success">→ Fix: Add null guard or Optional wrapper</span></pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Stats ─────────────────────────────────────────────────────────── -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" th:text="${totalSessions}">0</div>
+                    <div class="stat-label">Total Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" th:text="${completedSessions}">0</div>
+                    <div class="stat-label">Analyses Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🤖</div>
+                    <div class="stat-value">Gemini</div>
+                    <div class="stat-label">AI Engine</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value">&lt;5s</div>
+                    <div class="stat-label">Avg. Analysis Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Features ──────────────────────────────────────────────────────── -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What TraceIQ Can Analyse</h2>
+                <p class="section-subtitle">Four specialised AI modes, one powerful platform</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon log">📋</div>
+                    <h3>Log Analysis</h3>
+                    <p>Parse and understand complex application logs. Identify error patterns, warning clusters, and system health indicators in seconds.</p>
+                    <a th:href="@{/trace/new(sessionType=LOG_ANALYSIS)}" class="feature-link">Start Log Analysis →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon code">🔍</div>
+                    <h3>Code Trace</h3>
+                    <p>Analyse execution traces and stack traces from any JVM, .NET, or Python application. Pinpoint bugs with AI-guided root cause analysis.</p>
+                    <a th:href="@{/trace/new(sessionType=CODE_TRACE)}" class="feature-link">Start Code Trace →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon perf">⚡</div>
+                    <h3>Performance Analysis</h3>
+                    <p>Detect slow queries, memory leaks, and CPU bottlenecks. Get actionable recommendations to improve your application's performance.</p>
+                    <a th:href="@{/trace/new(sessionType=PERFORMANCE)}" class="feature-link">Start Performance Analysis →</a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon sec">🔒</div>
+                    <h3>Security Analysis</h3>
+                    <p>Scan logs for suspicious activity, authentication failures, injection attempts, and other security threats with AI-powered threat detection.</p>
+                    <a th:href="@{/trace/new(sessionType=SECURITY)}" class="feature-link">Start Security Analysis →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Recent Sessions ───────────────────────────────────────────────── -->
+    <section class="recent-section" th:if="${not #lists.isEmpty(recentSessions)}">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Recent Sessions</h2>
+                <a th:href="@{/trace/history}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="sessions-table-wrapper">
+                <table class="sessions-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="s : ${recentSessions}">
+                            <td th:text="${s.title}">Session Title</td>
+                            <td><span class="badge" th:classappend="${'badge-' + s.sessionType.toLowerCase()}"
+                                      th:text="${s.sessionType}">TYPE</span></td>
+                            <td><span class="status-dot" th:classappend="${'status-' + s.status.toLowerCase()}"></span>
+                                <span th:text="${s.status}">STATUS</span></td>
+                            <td th:text="${#temporals.format(s.createdAt, 'MM/dd HH:mm')}">Date</td>
+                            <td><a th:href="@{'/trace/' + ${s.id}}" class="btn btn-sm btn-ghost">View →</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA ───────────────────────────────────────────────────────────── -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Ready to debug smarter?</h2>
+                <p>Paste your first trace and get AI-powered analysis in seconds.</p>
+                <a th:href="@{/trace/new}" class="btn btn-primary btn-lg">
+                    ⚡ Start Analysing
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>
